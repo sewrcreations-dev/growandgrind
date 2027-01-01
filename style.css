@@ -9,7 +9,7 @@ h1,h2{font-family:Lilita,system-ui,sans-serif;font-weight:400;line-height:1.08;m
 p{margin:0}
 a{color:var(--leaf);text-underline-offset:.18em}
 :focus-visible{outline:4px solid var(--sun);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
 .skip{position:absolute;left:-999px;z-index:9;background:#fff;padding:.6rem 1rem}
 .skip:focus{left:1rem;top:1rem}
 .todo{background:#ffe27a;color:#3a2212;padding:0 .35em;border-radius:4px}
@@ -27,22 +27,19 @@ a{color:var(--leaf);text-underline-offset:.18em}
 /* hero */
 .hero{position:relative;min-height:min(100svh,920px);overflow:hidden;display:flex;align-items:center;background:#6cc6fb}
 .hero .back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-.hero .farmer{position:absolute;right:max(-2vw,calc(50vw - 860px));bottom:0;height:86%;width:auto;max-width:54vw;object-fit:contain;object-position:bottom right}
-.lead{position:relative;z-index:1;width:min(40rem,45vw);margin-left:max(1.25rem,calc(50vw - 720px));padding:2rem 0}
+.hero .farmer{position:absolute;right:max(-2vw,calc(50vw - 780px));bottom:0;height:86%;width:auto;max-width:54vw;object-fit:contain;object-position:bottom right}
+.lead{position:relative;z-index:1;width:min(36rem,45vw);margin-left:max(1.25rem,calc(50vw - 600px));padding:2rem 0}
 .lead h1 img{width:min(560px,100%)}
-.lead p{margin:1.2rem 0 1.5rem;font-size:1.3rem;font-weight:700;line-height:1.4;max-width:31rem;background:rgba(255,250,235,.94);padding:.9rem 1.2rem;border-radius:12px}
+.lead p{margin:1.2rem 0 1.5rem;font-size:1.3rem;font-weight:700;line-height:1.4;max-width:29rem;background:rgba(255,250,235,.94);padding:.9rem 1.2rem;border-radius:12px}
 
 /* one day on the farm */
-.day{position:relative;--rail:210px}
-.clock{position:fixed;z-index:3;left:max(1.25rem,calc(50vw - 720px));top:3.2rem;width:160px;opacity:0;transition:opacity .25s;pointer-events:none}
-.clock.on{opacity:1}
+.scene{background:linear-gradient(var(--a) 20%,var(--b));padding:3.2rem 0 3.6rem}
+.say{display:flex;align-items:center;gap:1.8rem}
+.clock{flex:none;width:150px;height:auto;display:block}
 .clock text{font:400 27px Lilita,system-ui,sans-serif;fill:#3a2212}
-.scene{background:linear-gradient(var(--a) 22%,var(--b));padding:3.4rem 0 3.6rem calc(max(1.25rem,50vw - 720px) + var(--rail))}
-.say{max-width:44rem;padding-right:1.25rem}
-.say h2,.night h2{font-size:clamp(2rem,1.3rem + 2.6vw,3.5rem)}
-.say p{margin-top:.8rem;font-size:1.25rem;max-width:38rem}
-.scene figure{margin:1.8rem 0 0}
-.scene img{width:100%;max-height:82vh;object-fit:cover;border-radius:22px 0 0 22px}
+.say h2,.night h2{font-size:clamp(1.9rem,1.3rem + 2.4vw,3.2rem)}
+.say p{margin-top:.6rem;font-size:1.25rem;max-width:44rem}
+.scene img{width:100%;margin-top:1.8rem;border-radius:22px}
 .dark{color:#fff3dc}
 
 .night{background:var(--night);color:#f3ecff;padding:2rem 0 5rem}
@@ -95,15 +92,15 @@ th{border-bottom:3px solid var(--wood)}
  .lead p{font-size:1.12rem;margin:1rem auto 1.1rem}
  .lead .go{justify-content:center}
  .hero .farmer{position:relative;right:auto;height:auto;width:min(480px,100%);max-width:none;margin:.5rem auto 0}
- .clock{left:auto;right:.8rem;top:auto;bottom:.9rem;width:96px}
  .scene{padding:2.4rem 0 2.6rem}
- .say{padding:0 1.25rem}
+ .say{align-items:flex-start;gap:1rem}
+ .clock{width:92px}
  .say p{font-size:1.12rem}
- .scene img{border-radius:0}
+ .scene img{margin-top:1.3rem;border-radius:14px}
  .two,.facts{grid-template-columns:1fr;gap:1.5rem}
  .night .wrap{padding-top:3.4rem}
  .sheet{display:block;padding:2rem 0 4rem}
  .toc{display:none}
  article h1{margin-bottom:.8rem}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.clock{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
