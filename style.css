@@ -32,16 +32,23 @@ a{color:var(--leaf);text-underline-offset:.18em}
 .lead h1 img{width:min(560px,100%)}
 .lead p{margin:1.2rem 0 1.5rem;font-size:1.3rem;font-weight:700;line-height:1.4;max-width:29rem;background:rgba(255,250,235,.94);padding:.9rem 1.2rem;border-radius:12px}
 
-/* one day on the farm */
-.scene{background:linear-gradient(var(--a) 20%,var(--b));padding:3.2rem 0 3.6rem}
-.scene .wrap{display:grid;grid-template-columns:150px 1fr;column-gap:1.8rem}
-.clock{grid-area:1/1/3/2;position:sticky;top:1.2rem;z-index:2;width:150px;height:auto;display:block;filter:drop-shadow(0 4px 8px rgba(40,20,5,.28))}
-.say{grid-area:1/2;align-self:center;min-height:140px;display:flex;flex-direction:column;justify-content:center}
+/* one day on the farm: the clock stays on the left, and the sky changes with it */
+@property --high{syntax:"<color>";inherits:true;initial-value:#ffd596}
+@property --low{syntax:"<color>";inherits:true;initial-value:#fff2c8}
+:root{transition:--high .45s linear,--low .45s linear}
+.day{position:relative;--w:min(1200px,100vw - 440px);transition:color .35s;clip-path:inset(0)}
+.air-all{position:fixed;inset:0;background:linear-gradient(var(--high),var(--low) 85%)}
+.air-all::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .8s;background-image:radial-gradient(circle,#fff 1.3px,transparent 2px),radial-gradient(circle,#fff 1px,transparent 1.7px),radial-gradient(circle,#ffe9b8 1.6px,transparent 2.3px);background-size:290px 250px,190px 210px,430px 390px;background-position:40px 60px,120px 20px,210px 170px}
+.dark{color:#fff3dc}
+.dark .air-all::after{opacity:.75}
+.clock{position:fixed;z-index:3;width:172px;height:auto;left:calc((100vw - var(--w))/4 - 86px);top:50%;transform:translateY(-50%);opacity:0;transition:opacity .3s;pointer-events:none;filter:drop-shadow(0 5px 10px rgba(40,20,5,.28))}
+.clock.on{opacity:1}
 .clock text{font:400 27px Lilita,system-ui,sans-serif;fill:#3a2212}
+.scene{position:relative;padding:3.2rem 0 3.4rem}
+.day .wrap{width:var(--w)}
 .say h2,.night h2{font-size:clamp(1.9rem,1.3rem + 2.4vw,3.2rem)}
 .say p{margin-top:.6rem;font-size:1.25rem;max-width:44rem}
-.scene img{grid-area:2/1/3/3;width:100%;margin-top:1.8rem;border-radius:22px}
-.dark{color:#fff3dc}
+.scene img{width:100%;margin-top:1.6rem;border-radius:22px}
 
 .night{background:var(--night);color:#f3ecff;padding:2rem 0 5rem}
 .night .wrap{padding-top:4.5rem}
@@ -93,10 +100,10 @@ th{border-bottom:3px solid var(--wood)}
  .lead p{font-size:1.12rem;margin:1rem auto 1.1rem}
  .lead .go{justify-content:center}
  .hero .farmer{position:relative;right:auto;height:auto;width:min(480px,100%);max-width:none;margin:.5rem auto 0}
- .scene{padding:2.4rem 0 2.6rem}
- .scene .wrap{grid-template-columns:92px 1fr;column-gap:1rem}
- .clock{position:static;grid-area:1/1;width:92px}
- .say{min-height:0}
+ .day{--w:calc(100vw - 2.5rem)}
+ .clock{width:84px;left:1.25rem;top:1rem;transform:none}
+ .scene{padding:2.2rem 0 2.4rem}
+ .say{padding-left:calc(84px + 1rem);min-height:80px}
  .say p{font-size:1.12rem}
  .scene img{margin-top:1.3rem;border-radius:14px}
  .two,.facts{grid-template-columns:1fr;gap:1.5rem}
@@ -105,4 +112,4 @@ th{border-bottom:3px solid var(--wood)}
  .toc{display:none}
  article h1{margin-bottom:.8rem}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:root,.day,.clock,.air-all::after{transition:none}}
